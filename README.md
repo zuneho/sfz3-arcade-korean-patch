@@ -13,6 +13,9 @@ Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2) 비공식 한국어 �
 
 ## 해시표
 <!-- HASH_TABLE_START -->
+<details>
+<summary>해시 펼치기 (원본 · 결과 · 첨부)</summary>
+
 v1.0 (2027-01-01) · Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2)
 
 | 파일 | 원본 CRC32 | 결과 CRC32 |
@@ -98,6 +101,8 @@ v1.0 (2027-01-01) · Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2)
 | `sfz3up_KR_v1.0_IPS.zip` | 647,542 | `4207e7373042ede2aa91b0391527a4ae618fbceea0baa45bb55ac4410594f8d5` |
 | `sfz3dup_KR_v1.0_IPS.zip` | 508,007 | `f1c4e44296b20af782245d73cb58b04777bde2a75471b73949e8eda3e2e5f2e9` |
 | `sfz3exj_KR_v1.0_IPS.zip` | 508,007 | `6c63729599056b5f65fbc1164ec1847340fec132eb4511b13e7651e1977e3a30` |
+
+</details>
 <!-- HASH_TABLE_END -->
 
 크레딧과 권리는 [RIGHTS.md](RIGHTS.md), 빌드 방법은 [docs/BUILD.md](docs/BUILD.md).

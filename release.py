@@ -101,7 +101,8 @@ def hash_table(m: dict) -> str:
     rows += [f"| `{k}` | `{h['crc32']}` | `{m['result']['files'][k]['crc32']}` |" for k, h in m["source"]["files"].items()]
     files = ["", "| 첨부 | 크기 | SHA-256 |", "| --- | --- | --- |"]
     files += [f"| `{n}` | {h['size']:,} | `{h['sha256']}` |" for n, h in m["assets"].items()]
-    return "\n".join([f"{m['version']} ({m['date']}) · {m['game']}", "", *rows, *files])
+    return "\n".join(["<details>", "<summary>해시 펼치기 (원본 · 결과 · 첨부)</summary>", "",
+                      f"{m['version']} ({m['date']}) · {m['game']}", "", *rows, *files, "", "</details>"])
 
 
 def same_outputs(a: Path, b: Path) -> None:
