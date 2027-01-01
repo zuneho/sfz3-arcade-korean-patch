@@ -53,7 +53,12 @@ THEME = {"bg": "#111114", "panel": "#19181b", "line": "#3d3639", "text": "#f2eee
 # =============================================================================
 def encode(text: str) -> bytes:
     """meta/charmap.json({글자: 글리프 번호})으로 게임의 12비트 대사 형식을 만든다."""
-    charmap = json.loads((ROOT / "meta" / "charmap.json").read_text(encoding="utf-8-sig"))
+    # 판마다 글꼴 칸 배정이 다르다. 길이 검사에는 글자만 있으면 되므로 합쳐 읽는다 (원판 배정 우선).
+    charmap = {}
+    for name in ("charmap_dup.json", "charmap_up.json", "charmap.json"):
+        path = ROOT / "meta" / name
+        if path.exists():
+            charmap.update(json.loads(path.read_text(encoding="utf-8-sig")))
     try:
         return L.encode_text(text, charmap)
     except KeyError as e:

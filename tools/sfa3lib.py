@@ -77,16 +77,16 @@ def tile_pens(data, tile):
     return (bits * (1 << np.arange(4))[None, :, None]).sum(axis=1).reshape(16, 16)
 
 
-def encode_text(text, charmap):
-    """번역 문장 -> 게임 바이트. charmap = {글자: 글리프 번호}. 줄마다 화면 가운데(x=120)로 들여쓴다."""
+def encode_text(text, charmap, indents=None):
+    """번역 문장 -> 게임 바이트. charmap = {글자: 글리프 번호}. 줄마다 화면 가운데(x=120)로 들여쓴다 (indents 를 주면 그 값)."""
     out = bytearray()
     parts = text.split("\n")
     if len(parts) > 2:
         raise ValueError(f"두 줄까지만: {text!r}")
-    for part in parts:
+    for n, part in enumerate(parts):
         codes = [-1 if ch == " " else charmap[ch] - 32 for ch in part]
         width = sum(7 if c < 0 else 15 for c in codes)
-        out.append((120 - width // 2) & 0xFF)
+        out.append((indents[n] if indents else 120 - width // 2) & 0xFF)
         words = [c & 0xFFF for c in codes]
         for i in range(0, len(words), 2):
             second = words[i + 1] if i + 1 < len(words) else 0
