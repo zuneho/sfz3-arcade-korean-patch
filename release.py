@@ -97,16 +97,11 @@ def changelog_section(tag: str) -> str:
 
 
 def hash_table(m: dict) -> str:
-    rows = [f"| 버전 | {m['version']} ({m['date']}) |", f"| 대상 | {m['game']} |"]
-    for name, h in m["source"]["files"].items():
-        rows += [f"| 원본 `{name}` 크기 | {h['size']:,} 바이트 |"]
-        rows += [f"| 원본 `{name}` {k.upper()} | `{h[k]}` |" for k in ("crc32", "md5", "sha1", "sha256")]
-    for name, h in m["result"]["files"].items():
-        rows += [f"| 결과 `{name}` 크기 | {h['size']:,} 바이트 |",
-                 f"| 결과 `{name}` CRC32 | `{h['crc32']}` |", f"| 결과 `{name}` SHA-256 | `{h['sha256']}` |"]
-    for name, h in m["assets"].items():
-        rows += [f"| 첨부 `{name}` | {h['size']:,} 바이트 · SHA-256 `{h['sha256']}` |"]
-    return "\n".join(["| 항목 | 값 |", "| --- | --- |", *rows])
+    rows = ["| 파일 | 원본 CRC32 | 결과 CRC32 |", "| --- | --- | --- |"]
+    rows += [f"| `{k}` | `{h['crc32']}` | `{m['result']['files'][k]['crc32']}` |" for k, h in m["source"]["files"].items()]
+    files = ["", "| 첨부 | 크기 | SHA-256 |", "| --- | --- | --- |"]
+    files += [f"| `{n}` | {h['size']:,} | `{h['sha256']}` |" for n, h in m["assets"].items()]
+    return "\n".join([f"{m['version']} ({m['date']}) · {m['game']}", "", *rows, *files])
 
 
 def same_outputs(a: Path, b: Path) -> None:
@@ -118,27 +113,18 @@ def same_outputs(a: Path, b: Path) -> None:
             raise Stop(f"재현되지 않는 빌드: 두 번 빌드한 {name} 이(가) 다르다")
 
 
-def built_files(out: Path, info: dict) -> dict[str, bytes]:
-    path = out / info["output"]
-    return dict(P.read_zip(path)) if info["source"]["kind"] == "zip" else {info["output"]: path.read_bytes()}
-
-
-def compare(expected: dict[str, bytes], actual: dict[str, bytes], what: str) -> None:
-    if set(expected) != set(actual):
-        raise Stop(f"{what}: 파일 목록이 다르다 {sorted(set(expected) ^ set(actual))}")
-    for name in expected:
-        if expected[name] != actual[name]:
-            raise Stop(f"{what}: {name} 이(가) 빌드 산출물과 다르다")
-
-
-def verify_ips(out: Path, info: dict, sources: list[Path], base: dict) -> None:
-    """배포할 IPS zip 을 원본 사본에 적용해 빌드 결과와 대조한다."""
-    files, keys = B.load_originals(sources, base)
-    ips_zip = next(out / n for n in info["assets"] if n.endswith("_IPS.zip"))
-    patches = dict(P.read_zip(ips_zip))
-    for name in info["result"]["files"]:
-        files[keys[name]] = P.apply_ips(files[keys[name]], patches[f"ips/{name}.ips"])
-    compare(built_files(out, info), files, "IPS 적용")
+def verify_ips(out: Path, info: dict, sources: list[Path]) -> None:
+    """배포할 IPS zip 을 원본에 적용해 빌드 결과와 대조한다."""
+    for source in sources:
+        name = source.stem.lower()
+        files = dict(P.read_zip(source))
+        patches = dict(P.read_zip(next(out / n for n in info["assets"] if n.startswith(name + "_KR_"))))
+        for key, data in patches.items():
+            if key.endswith(".ips"):
+                target = key[4:-4]
+                files[target] = P.apply_ips(files[target], data)
+        if files != dict(P.read_zip(out / f"{name}.zip")):
+            raise Stop(f"IPS 적용 결과가 다르다: {name}")
 
 
 def verify_html(out: Path, info: dict, sources: list[Path]) -> None:
@@ -146,24 +132,16 @@ def verify_html(out: Path, info: dict, sources: list[Path]) -> None:
     got = html_check.run_html(page, sources)
     if not got.get("ok"):
         raise Stop(f"HTML 패처 실패: {got.get('msg')}")
-    if got.get("kind") == "warn":
-        raise Stop(f"HTML 패처가 경고를 냈다: {got.get('msg')}")
-    if got.get("name") != info["output"]:
-        raise Stop(f"HTML 패처의 파일 이름이 다르다: {got.get('name')}")
-    if info["source"]["kind"] == "zip":
-        tmp = out.parent / "html_result.zip"
-        tmp.write_bytes(got["data"])
-        actual = dict(P.read_zip(tmp))
-        tmp.unlink()
-    else:
-        actual = {info["output"]: got["data"]}
-    compare(built_files(out, info), actual, "HTML 패처")
-    # HTML 의 'IPS 패치만 받기' 도 릴리즈의 IPS zip 과 같은 내용이어야 한다.
-    ips_zip = next(out / n for n in info["assets"] if n.endswith("_IPS.zip"))
-    tmp = out.parent / "html_ips.zip"
-    tmp.write_bytes(got.get("ips", b""))
-    compare(dict(P.read_zip(ips_zip)), dict(P.read_zip(tmp)), "HTML 패처의 IPS 묶음")
-    tmp.unlink()
+    for source in sources:
+        name = source.stem.lower()
+        ips_name = next(n for n in info["assets"] if n.startswith(name + "_KR_"))
+        for kind, expected in (("rom", out / f"{name}.zip"), ("ips", out / ips_name)):
+            tmp = out.parent / "html_result.zip"
+            tmp.write_bytes(got["files"].get(f"{name}/{kind}", b""))
+            same = dict(P.read_zip(tmp)) == dict(P.read_zip(expected))
+            tmp.unlink()
+            if not same:
+                raise Stop(f"HTML 패처의 {name} {kind} 가 빌드와 다르다")
 
 
 def release(a: argparse.Namespace) -> None:
@@ -215,7 +193,7 @@ def release(a: argparse.Namespace) -> None:
     out, again = work / "assets", work / "again"
     for target in (out, again):
         proc = subprocess.run(
-            [sys.executable, "-B", str(ROOT / "build.py"), "--version", tag, "--out", str(target), "--source", *map(str, sources)],
+            [sys.executable, "-B", str(ROOT / "build.py"), "--korean", str(a.korean.resolve()), "--version", tag, "--out", str(target), "--source", *map(str, sources)],
             capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONHASHSEED": "random"})
         if proc.returncode:
             raise Stop(proc.stderr.strip() or proc.stdout.strip())
@@ -231,10 +209,10 @@ def release(a: argparse.Namespace) -> None:
             raise Stop(f"원본(또는 고치는 파일 목록)이 기준과 다르다: {changed}\n기반 판이 정말 바뀌었으면 --new-base")
 
     step("IPS 를 원본 사본에 적용해 대조")
-    verify_ips(out, info, sources, base)
+    verify_ips(out, info, sources)
     if RUN_CHECK.is_file():
         step("창 없는 실행 검증 (tools/verify_run.py)")
-        proc = subprocess.run([sys.executable, "-B", str(RUN_CHECK), str(out / info["output"])], cwd=ROOT)
+        proc = subprocess.run([sys.executable, "-B", str(RUN_CHECK), str(out)], cwd=ROOT)
         if proc.returncode:
             raise Stop("실행 검증 실패")
     step("HTML 패처를 창 없는 브라우저에서 돌려 파일 단위 대조")
@@ -249,8 +227,8 @@ def release(a: argparse.Namespace) -> None:
     head, rest = readme.split(TABLE_START)
     readme_new = f"{head}{TABLE_START}\n{hash_table(manifest)}\n{TABLE_END}{rest.split(TABLE_END)[1]}"
     notes = (f"{notes_body}\n\n## 적용 방법\n`{next(n for n in info['assets'] if n.endswith('.html'))}` 를 내려받아 브라우저로 열고 "
-             f"원본을 넣으면 `{info['output']}` 를 받습니다. IPS zip 은 직접 적용하려는 분용입니다.\n"
-             f"아래 원본 해시와 다르면 결과를 보장하지 않습니다.\n\n## 해시\n{hash_table(manifest)}\n\n"
+             f"원본 ZIP 을 넣습니다. IPS zip 은 직접 적용하려는 분용입니다.\n"
+             f"아래 원본 CRC 와 다르면 결과를 보장하지 않습니다.\n\n## 해시\n{hash_table(manifest)}\n\n"
              f"## 자동 검증\n- 두 번 빌드 동일 · IPS 적용 결과 동일 · HTML 패처 결과 동일\n- 창 없는 실행 검증: {run_check}\n")
     notes_path = work / "release_notes.md"
     notes_path.write_text(notes, encoding="utf-8", newline="\n")
@@ -292,6 +270,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("version")
     ap.add_argument("--source", nargs="+", required=True, type=Path)
+    ap.add_argument("--korean", required=True, type=Path, help="한글 ZIP 폴더")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--new-base", action="store_true", help="기반 판이 바뀌어 원본 기준을 새로 잡는다")
     ap.add_argument("--no-run-check", metavar="사유", help="실행 검증을 못 하는 이유 (노트와 manifest 에 남는다)")

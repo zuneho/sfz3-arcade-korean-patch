@@ -27,14 +27,20 @@ HARNESS = """<script>
     const input = document.getElementById('source');
     input.files = dt.files;
     input.dispatchEvent(new Event('change'));
-    const link = document.getElementById('dl'), msg = document.getElementById('msg');
-    while (!link.href && msg.className !== 'bad') await new Promise(r => setTimeout(r, 50));
-    if (!link.href) return send({ ok: '0', msg: msg.textContent });
-    const ips = document.getElementById('ipsdl');
-    while (!ips.href) await new Promise(r => setTimeout(r, 50));
-    await fetch('/ips', { method: 'POST', body: await (await fetch(ips.href)).blob() });
-    await send({ ok: '1', msg: msg.textContent, kind: msg.className, name: link.download },
-      await (await fetch(link.href)).blob());
+    const msg = document.getElementById('msg');
+    while (!msg.dataset.done) await new Promise(r => setTimeout(r, 50));
+    const states = [...document.querySelectorAll('.game .state')].map(s => s.textContent);
+    if (msg.dataset.done !== String(names.length) || document.querySelector('.state.warn, .state.bad'))
+      return send({ ok: '0', msg: msg.textContent + ' ' + states.join(' / ') });
+    for (const card of document.querySelectorAll('.game')) {
+      const set = card.dataset.file.slice(0, -4);
+      for (const [kind, sel] of [['rom', 'a.dl'], ['ips', 'a.ips']]) {
+        const link = card.querySelector(sel);
+        while (!link.href) await new Promise(r => setTimeout(r, 50));
+        await fetch('/file?' + new URLSearchParams({ key: set + '/' + kind }), { method: 'POST', body: await (await fetch(link.href)).blob() });
+      }
+    }
+    await send({ ok: '1', msg: msg.textContent });
   } catch (e) { send({ ok: '0', msg: String(e) }); }
 })();
 </script>
@@ -57,7 +63,7 @@ def find_browser() -> str:
 
 
 def run_html(html_path: Path, sources: list[Path], timeout: int = 180) -> dict:
-    """반환: {"ok": bool, "msg": 화면 문구, "kind": ""|"warn", "name": 파일 이름, "data": bytes, "ips": IPS 버튼의 zip bytes}"""
+    """반환: {"ok": bool, "msg": 화면 문구, "files": {"<세트>/rom"|"<세트>/ips": zip bytes}}"""
     names = json.dumps([s.name for s in sources]).replace("<", "\\u003c")
     page = html_path.read_text(encoding="utf-8")
     head, sep, tail = page.rpartition("</body>")
@@ -87,8 +93,9 @@ def run_html(html_path: Path, sources: list[Path], timeout: int = 180) -> dict:
                 self.send_error(404)
 
         def do_POST(self):
-            if self.path == "/ips":
-                result["ips"] = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            if self.path.startswith("/file?"):
+                key = parse_qs(urlsplit(self.path).query)["key"][0]
+                result.setdefault("files", {})[key] = self.rfile.read(int(self.headers.get("Content-Length", 0)))
                 return self.reply(b"", "text/plain")
             query = {k: v[0] for k, v in parse_qs(urlsplit(self.path).query, keep_blank_values=True).items()}
             result.update(query, ok=query.get("ok") == "1",
