@@ -8,11 +8,8 @@ body{margin:0;padding:22px 14px 40px;background:var(--sky);color:var(--ink);font
 main{width:min(940px,100%);margin:0 auto;background:var(--paper);border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:8px 8px 0 #11122e33}
 .demo{background:var(--ink);color:var(--yellow);text-align:center;font-weight:700;font-size:13px;padding:6px}
 header{padding:24px 30px 20px;background:var(--sky);border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
-header svg{position:absolute;right:-10px;top:-6px;width:210px;height:170px}
-header>*:not(svg){position:relative}
 .maker{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:12px;letter-spacing:.14em;padding:2px 10px;transform:skew(-10deg)}
-h1{margin:8px 0 0;font:italic 900 clamp(30px,6.4vw,58px)/1.02 "Arial Black",Impact,sans-serif;letter-spacing:-.01em}
-h1 .sf{display:block;font-size:.5em;color:var(--ink)}
+h1{margin:8px 0 0;white-space:nowrap;font:italic 900 clamp(18px,5.2vw,50px)/1.15 "Arial Black",Impact,sans-serif;letter-spacing:-.01em}
 h1 .z{color:var(--red);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
 h1 .ero{color:var(--yellow);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
 .ko{font-size:18px;font-weight:800;margin-top:6px}
@@ -34,7 +31,7 @@ img{display:block;width:100%;border:2px solid var(--ink);border-radius:8px;curso
 .game.on{border-color:var(--ink);box-shadow:5px 5px 0 var(--yellow)}
 .tag{font:italic 900 13px "Arial Black",Impact,sans-serif;color:var(--red)}
 h3{margin:0 0 8px;font-size:16px}
-dl{display:grid;grid-template-columns:86px 1fr;gap:1px 8px;margin:0;font-size:12px}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+dl{display:grid;grid-template-columns:86px 1fr;gap:1px 8px;margin:0;font-size:12px}dt{color:var(--muted)}dd a{color:var(--blue)}dd{margin:0;font-weight:600}
 .state{margin:10px 0 6px;font-size:12px;color:var(--muted)}.on .state{color:var(--blue);font-weight:800}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .btn{flex:1;min-width:130px;display:block;text-align:center;text-decoration:none;border-radius:8px;padding:9px;font:800 13px inherit;font-family:inherit;border:2px solid var(--ink);cursor:pointer}
@@ -43,12 +40,11 @@ dl{display:grid;grid-template-columns:86px 1fr;gap:1px 8px;margin:0;font-size:12
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;vertical-align:top;padding:8px 8px;border-bottom:1px solid var(--line)}th{width:120px;color:var(--muted)}
 footer{padding:14px 30px;font-size:12px;color:var(--muted)}
 #zoom{position:fixed;inset:0;display:none;place-items:center;background:#000e;z-index:9;cursor:zoom-out}#zoom img{max-width:96vw;max-height:94vh;width:auto;border:0}
-@media(max-width:700px){section,header,footer{padding-left:16px;padding-right:16px}.hero,.games,.shots{grid-template-columns:1fr}header svg{opacity:.35}}
+@media(max-width:700px){section,header,footer{padding-left:16px;padding-right:16px}.hero,.games,.shots{grid-template-columns:1fr}}
 </style></head><body><main>
 <header>
-<svg viewBox="0 0 210 170" aria-hidden="true"><path d="M20 128 C70 172 150 150 178 62 L200 76 L190 6 L128 38 L150 48 C132 112 80 138 20 128Z" fill="#f7e016" stroke="#11122e" stroke-width="5"/><path d="M34 146 C100 166 168 140 196 88" fill="none" stroke="#2033c0" stroke-width="9"/><path d="M48 158 C104 170 158 154 188 120" fill="none" stroke="#d5101c" stroke-width="7"/></svg>
 <span class="maker">CAPCOM · CPS-2</span>
-<h1><span class="sf">STREET FIGHTER</span><span class="z">Z</span><span class="ero">ERO</span> 3</h1>
+<h1>STREET FIGHTER <span class="z">Z</span><span class="ero">ERO</span> 3</h1>
 <div class="ko">스트리트 파이터 제로 3 · 올인원</div>
 <span class="ver">한글패치 __VERSION__</span>
 </header><div class="stripe"></div>
@@ -59,12 +55,11 @@ footer{padding:14px 30px;font-size:12px;color:var(--muted)}
 <section><h2>한글 패치</h2>
 <label id="drop"><b>ROM ZIP 을 여기에 놓거나 눌러서 선택</b><span>어느 판인지 자동으로 알아봅니다. 여러 개를 한꺼번에 넣어도 됩니다. 파일은 이 브라우저 안에서만 처리됩니다.</span><input type="file" id="source" multiple accept=".zip"></label>
 <p id="msg" role="status"></p>
-<div class="games">__CARDS__</div>
-<p style="font-size:13px;color:var(--muted)">설치: 받은 파일을 RetroArch 의 <code>system\fbneo\patched</code> 폴더에 복사하세요. 어퍼·더블 어퍼·EX 는 이 세트를 지원하는 FBNeo 코어가 따로 필요합니다(이 페이지에 들어 있지 않습니다).</p></section>
+<div class="games">__CARDS__</div></section>
 <section><h2>대상 ROM 과 번역 범위</h2><table>
 <tr><th>번역한 것</th><td>승리 대사·스토리·데모 대사, ISM 이름, 지명판(어퍼는 영문 유지)</td></tr>
 <tr><th>그대로 둔 것</th><td>타이틀 로고, 메뉴 제목, 음성</td></tr>
-<tr><th>확인 범위</th><td>에뮬레이터에서 스토리·승리 대사 확인. 라이벌·엔딩 화면과 실기는 확인하지 못했습니다.</td></tr>
+<tr><th>확인 범위</th><td>에뮬레이터에서 스토리·승리 대사 확인. 라이벌·엔딩 화면은 확인하지 못했습니다.</td></tr>
 <tr><th>제작</th><td>한글 번역 zuneho · 어퍼/MAX/EX 기반 패치 arcadepatches.com</td></tr></table></section>
 <footer>게임 ROM 은 포함되지 않습니다. 게임과 그래픽의 권리는 CAPCOM 에 있습니다.</footer>
 </main><div id="zoom"><img alt=""></div>

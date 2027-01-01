@@ -12,7 +12,7 @@
   "tag": "ZERO 3 UPPER",
   "title": "제로 3 어퍼",
   "base": "Alpha 3 Upper (CPS-2) rc9 일본판",
-  "need": "arcadepatches",
+  "need": "<a href=\"https://arcadepatches.com/sfa3-upper-cps2/\" target=\"_blank\" rel=\"noopener\">arcadepatches ↗</a>",
   "core": "CPS-2+ 지원 코어"
  },
  {
@@ -20,7 +20,7 @@
   "tag": "DOUBLE UPPER",
   "title": "제로 3 더블 어퍼 (MAX)",
   "base": "Alpha 3 MAX (CPS-2) rc6 일본판",
-  "need": "arcadepatches",
+  "need": "<a href=\"https://arcadepatches.com/sfa3-double-upper-cps2/\" target=\"_blank\" rel=\"noopener\">arcadepatches ↗</a>",
   "core": "CPS-2+ 지원 코어"
  },
  {
@@ -28,7 +28,7 @@
   "tag": "ZERO 3 EX",
   "title": "제로 3 EX",
   "base": "Alpha 3 EX rc1 일본판",
-  "need": "arcadepatches",
+  "need": "<a href=\"https://arcadepatches.com/sfa3-ex/\" target=\"_blank\" rel=\"noopener\">arcadepatches ↗</a>",
   "core": "CPS-2+ 지원 코어"
  }
 ]

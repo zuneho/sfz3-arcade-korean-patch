@@ -2,7 +2,7 @@
 
 Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2) 비공식 한국어 패치입니다. 게임 원본은 포함하지 않습니다.
 
-상태: v0.9 초안. 게시(publish)하지 않았습니다.
+상태: v1.0 초안. 게시(publish)하지 않았습니다.
 
 | 대상 | 세트 | 기반 |
 | --- | --- | --- |
