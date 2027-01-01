@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE_EN__ (__TITLE_KO__) 한글패치 __VERSION__</title>
+<style>
+:root{color-scheme:dark;__THEME__}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px 40px;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI","Malgun Gothic",sans-serif}
+main{width:min(920px,100%);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+header{position:relative;overflow:hidden;padding:28px 34px 24px;background:linear-gradient(115deg,var(--head1),var(--head2))}
+header>*:not(.decor){position:relative;z-index:1}
+.decor{position:absolute;right:-36px;top:-44px;width:220px;height:220px}
+.maker{display:inline-block;padding:2px 10px;background:var(--chip);font-weight:800;font-size:12px;letter-spacing:.14em;transform:skew(-8deg)}
+h1{margin:8px 0 2px;font:italic 900 clamp(40px,8vw,72px)/1.05 "Arial Black",Impact,sans-serif;color:var(--title);-webkit-text-stroke:2px var(--shadow);text-shadow:5px 5px 0 var(--shadow)}
+h1 small{font-size:.45em;color:#fff;margin-left:10px}
+.ko{font-size:19px;font-weight:700;text-shadow:0 1px 3px #0007}
+.ver{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--title);font:700 12px ui-monospace,Consolas,monospace}
+.stripe{height:8px;background:repeating-linear-gradient(90deg,var(--accent) 0 34px,var(--title) 34px 68px)}
+section{padding:24px 34px;border-bottom:1px solid var(--line)}
+h2{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:6px;height:20px;background:var(--accent);transform:skew(-12deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+.hero.noposter{grid-template-columns:1fr}
+img{display:block;width:100%;border-radius:10px;border:2px solid var(--line);image-rendering:pixelated;cursor:zoom-in}
+.poster{max-height:520px;object-fit:contain}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+dl div{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+dt{color:var(--muted);font-size:11px}dd{margin:0;font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+figure{margin:0}figcaption{margin-top:6px;color:var(--muted);font-size:12px}
+#drop{display:block;padding:22px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);text-align:center;cursor:pointer}
+#drop.over,#drop:focus-within{border-color:var(--accent)}
+#drop b{display:block;font-size:16px}#drop span{color:var(--muted);font-size:12px}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+#msg{min-height:22px;margin:10px 0 0;white-space:pre-line;color:var(--muted);font-size:13px}
+#msg.warn{color:#e5c477}#msg.bad{color:#f19d8d}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{flex:1;min-width:220px;padding:13px;border-radius:10px;text-align:center;font-weight:800;text-decoration:none}
+.main{background:linear-gradient(180deg,var(--title),var(--accent));color:var(--shadow)}
+.sub{color:var(--text);border:2px solid var(--accent2)}
+.btn:not([href]){opacity:.45;pointer-events:none}
+.note{margin:12px 0 0;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{width:130px;color:var(--muted);font-weight:600}
+footer{padding:14px 34px;color:var(--muted);font-size:11px}
+#zoom{position:fixed;inset:0;display:none;place-items:center;background:#000e;cursor:zoom-out;z-index:9}
+#zoom img{width:min(96vw,1280px);max-height:94vh;object-fit:contain;border:0}
+@media(max-width:640px){section,header,footer{padding-left:18px;padding-right:18px}.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>__DECOR__<span class="maker">__SYSTEM__</span><h1>__HEADLINE__</h1><div class="ko">__TITLE_KO__</div><span class="ver">한글패치 __VERSION__</span></header>
+<div class="stripe"></div>
+<section class="hero__HERO_CLASS__">__POSTER__<div><h2>게임 소개</h2><p>__INTRO__</p><dl>__FACTS__</dl></div></section>
+<section><h2>한글 화면</h2><div class="shots">__SHOTS__</div></section>
+<section><h2>한글 패치</h2>
+<label id="drop"><b>__INPUT_HINT__</b><span>파일은 이 브라우저 안에서만 처리됩니다</span><input type="file" id="source" multiple></label>
+<p id="msg" role="status"></p>
+<div class="row"><a class="btn main" id="dl">패치한 ROM 받기</a><a class="btn sub" id="ipsdl">IPS 패치만 받기</a></div>
+<p class="note">__INSTALL_NOTE__</p></section>
+<section><h2>대상 ROM</h2><table><tr><th>대상</th><td>__ROM_VERSION__</td></tr><tr><th>번역 범위</th><td>__SCOPE__</td></tr></table></section>
+<footer>게임 ROM 은 포함되지 않습니다. 패치 데이터만 들어 있습니다.</footer>
+</main>
+<div id="zoom"><img alt=""></div>
+<script id="patch-data" type="application/json">__PATCH_DATA__</script>
+<script id="patch-core">
+"use strict";
+// 원본 읽기 규칙은 tools/patchlib.py 와 같아야 한다.
+const DATA = JSON.parse(document.getElementById('patch-data').textContent);
+console.log(DATA.title + ' 한글패치 ' + DATA.version);
+
+const TABLE = new Uint32Array(256);
+for (let n = 0; n < 256; n++) {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  TABLE[n] = c >>> 0;
+}
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = TABLE[(c ^ bytes[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+const hex = v => v.toString(16).padStart(8, '0');
+
+async function pipe(bytes, stream) {
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+}
+
+async function readZip(buffer) {
+  const b = new Uint8Array(buffer), v = new DataView(buffer);
+  let end = -1;
+  for (let p = b.length - 22; p >= Math.max(0, b.length - 65557); p--) {
+    if (v.getUint32(p, true) === 0x06054b50) { end = p; break; }
+  }
+  if (end < 0) throw new Error('ZIP 파일이 아닙니다.');
+  const count = v.getUint16(end + 10, true);
+  let p = v.getUint32(end + 16, true);
+  if (count === 0xffff || p === 0xffffffff) throw new Error('ZIP64 는 지원하지 않습니다.');
+  const out = [], text = new TextDecoder();
+  for (let i = 0; i < count; i++) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error('손상된 ZIP 입니다.');
+    const flags = v.getUint16(p + 8, true), method = v.getUint16(p + 10, true);
+    const crc = v.getUint32(p + 16, true), packed = v.getUint32(p + 20, true);
+    const nameLen = v.getUint16(p + 28, true), extraLen = v.getUint16(p + 30, true), noteLen = v.getUint16(p + 32, true);
+    const local = v.getUint32(p + 42, true);
+    const name = text.decode(b.subarray(p + 46, p + 46 + nameLen));
+    p += 46 + nameLen + extraLen + noteLen;
+    if (name.endsWith('/')) continue;
+    if (flags & 1) throw new Error('암호가 걸린 ZIP 입니다.');
+    if (method !== 0 && method !== 8) throw new Error(name + ': 지원하지 않는 압축 방식입니다.');
+    const start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
+    const raw = b.subarray(start, start + packed);
+    const data = method === 8 ? await pipe(raw, new DecompressionStream('deflate-raw')) : raw.slice();
+    if (crc32(data) !== crc) throw new Error(name + ': ZIP 안의 파일이 손상됐습니다.');
+    out.push([name, data]);
+  }
+  return out;
+}
+
+async function writeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0;
+  const record = (size, fields) => {
+    const a = new Uint8Array(size), v = new DataView(a.buffer);
+    for (const [at, width, value] of fields) width === 4 ? v.setUint32(at, value, true) : v.setUint16(at, value, true);
+    return a;
+  };
+  for (const [name, data] of files) {
+    const n = enc.encode(name), packed = await pipe(data, new CompressionStream('deflate-raw')), crc = crc32(data);
+    parts.push(record(30, [[0, 4, 0x04034b50], [4, 2, 20], [6, 2, 0x800], [8, 2, 8], [12, 2, 0x21],
+      [14, 4, crc], [18, 4, packed.length], [22, 4, data.length], [26, 2, n.length]]), n, packed);
+    central.push(record(46, [[0, 4, 0x02014b50], [4, 2, 20], [6, 2, 20], [8, 2, 0x800], [10, 2, 8], [14, 2, 0x21],
+      [16, 4, crc], [20, 4, packed.length], [24, 4, data.length], [28, 2, n.length], [42, 4, offset]]), n);
+    offset += 30 + n.length + packed.length;
+  }
+  const size = central.reduce((s, x) => s + x.length, 0);
+  const tail = record(22, [[0, 4, 0x06054b50], [8, 2, files.size], [10, 2, files.size], [12, 4, size], [16, 4, offset]]);
+  return new Blob([...parts, ...central, tail], { type: 'application/zip' });
+}
+
+function applyIps(data, ips) {
+  let out = data.slice(), length = data.length, p = 5;
+  const u = (at, n) => { let v = 0; for (let i = 0; i < n; i++) v = v * 256 + ips[at + i]; return v; };
+  if (String.fromCharCode(...ips.subarray(0, 5)) !== 'PATCH') throw new Error('패치 데이터가 손상됐습니다.');
+  for (;;) {
+    if (p + 3 > ips.length) throw new Error('패치 데이터가 끊겼습니다.');
+    const offset = u(p, 3);
+    p += 3;
+    if (offset === 0x454f46) break;
+    let size = u(p, 2), fill = null;
+    p += 2;
+    if (!size) { size = u(p, 2); fill = ips[p + 2]; p += 3; }
+    if (offset + size > out.length) {
+      const grown = new Uint8Array(Math.max(offset + size, out.length * 2));
+      grown.set(out);
+      out = grown;
+    }
+    if (fill === null) { out.set(ips.subarray(p, p + size), offset); p += size; }
+    else out.fill(fill, offset, offset + size);
+    length = Math.max(length, offset + size);
+  }
+  if (ips.length - p === 3) length = u(p, 3);
+  return out.slice(0, length);
+}
+
+async function loadFiles(inputs) {
+  if (DATA.kind === 'file') {
+    if (inputs.length !== 1) throw new Error('원본 ROM 파일 하나만 선택하세요.');
+    return new Map([[DATA.output, new Uint8Array(await inputs[0].arrayBuffer())]]);
+  }
+  const known = new Set(DATA.files.map(f => f.crc)), files = new Map();
+  for (const input of inputs) {
+    for (const [name, data] of await readZip(await input.arrayBuffer())) {
+      const old = files.get(name);
+      if (!old || (known.has(hex(crc32(data))) && !known.has(hex(crc32(old))))) files.set(name, data);
+    }
+  }
+  return files;
+}
+
+function resolve(files, target) {
+  if (DATA.kind === 'file') {
+    if (files.get(DATA.output).length !== target.size)
+      throw new Error('원본 크기가 다릅니다. 필요한 크기: ' + target.size.toLocaleString() + ' 바이트 (압축 파일이나 헤더 붙은 ROM 은 안 됩니다)');
+    return DATA.output;
+  }
+  const found = [...files.keys()].filter(n => n.split('/').pop() === target.name);
+  if (!found.length) throw new Error(target.name + ': 원본 ZIP 에 없습니다.');
+  const sized = found.filter(n => files.get(n).length === target.size);
+  if (!sized.length) throw new Error(target.name + ': 크기가 다릅니다. 다른 판의 ROM 입니다.');
+  return sized.find(n => hex(crc32(files.get(n))) === target.crc) || sized[0];
+}
+
+async function patch(inputs) {
+  const files = await loadFiles(inputs), warnings = [];
+  for (const target of DATA.files) {
+    const key = resolve(files, target), source = files.get(key), match = hex(crc32(source)) === target.crc;
+    if (!match) {
+      if (DATA.strict) throw new Error(target.name + ': 원본 CRC 가 다릅니다 (필요 ' + target.crc + ').');
+      warnings.push(target.name + ': 원본 CRC 가 기준(' + target.crc + ')과 다릅니다. 적용은 했지만 정상 동작을 보장하지 않습니다.');
+    }
+    const result = applyIps(source, Uint8Array.from(atob(target.ips), c => c.charCodeAt(0)));
+    if (match && hex(crc32(result)) !== target.newcrc) throw new Error(target.name + ': 패치 결과 검사에 실패했습니다.');
+    files.set(key, result);
+  }
+  const blob = DATA.kind === 'file' ? new Blob([files.get(DATA.output)]) : await writeZip(files);
+  return { blob, warnings };
+}
+
+const $ = id => document.getElementById(id);
+let url = null, turn = 0;
+function say(text, kind) { $('msg').textContent = text; $('msg').className = kind || ''; }
+async function run(inputs) {
+  const mine = ++turn;
+  if (url) URL.revokeObjectURL(url);
+  url = null;
+  $('dl').removeAttribute('href');
+  if (!inputs.length) return say('');
+  say('패치하는 중...');
+  try {
+    const { blob, warnings } = await patch(inputs);
+    if (mine !== turn) return;
+    url = URL.createObjectURL(blob);
+    $('dl').href = url;
+    $('dl').download = DATA.output;
+    say(warnings.length ? warnings.join('\n') : '완료. 아래 버튼으로 받으세요.', warnings.length ? 'warn' : '');
+  } catch (e) {
+    if (mine === turn) say(e.message, 'bad');
+  }
+}
+$('source').addEventListener('change', e => run([...e.target.files]));
+$('drop').addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
+$('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
+$('drop').addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); run([...e.dataTransfer.files]); });
+// IPS 묶음은 릴리즈의 IPS zip 과 같은 내용이다. 원본 ROM 없이 받을 수 있다.
+(async () => {
+  const files = new Map([['README.txt', new TextEncoder().encode(DATA.ipsReadme)]]);
+  for (const t of DATA.files) files.set('ips/' + t.name + '.ips', Uint8Array.from(atob(t.ips), c => c.charCodeAt(0)));
+  $('ipsdl').href = URL.createObjectURL(await writeZip(files));
+  $('ipsdl').download = DATA.ipsName;
+})();
+document.querySelectorAll('main img').forEach(img => img.addEventListener('click', () => {
+  const big = $('zoom').firstChild;
+  big.src = img.src;
+  big.alt = img.alt;
+  $('zoom').style.display = 'grid';
+}));
+$('zoom').addEventListener('click', () => { $('zoom').style.display = 'none'; });
+</script>
+</body>
+</html>

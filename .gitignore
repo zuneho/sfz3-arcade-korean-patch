@@ -1,0 +1,31 @@
+# 원본·추출물·원문·글꼴·산출물
+work/
+out/
+dist/
+# 게임 원본·패치·세이브
+*.sfc
+*.smc
+*.bin
+*.rom
+*.iso
+*.cue
+*.chd
+*.gdi
+*.zip
+*.7z
+*.rar
+*.xdelta
+*.ips
+*.srm
+*.state
+# 글꼴·실행 파일
+*.ttf
+*.otf
+*.ttc
+*.bdf
+*.exe
+*.dll
+*.so
+__pycache__/
+*.pyc
+# 예외는 '!meta/파일이름' 으로 하나씩 (tools/check_repo.py 의 ALLOWED 에도 적는다)
