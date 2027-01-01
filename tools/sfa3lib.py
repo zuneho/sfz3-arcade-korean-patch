@@ -96,3 +96,24 @@ def encode_text(text, charmap, indents=None):
     if len(parts) == 1:
         out.append(0x70)
     return bytes(out)
+
+
+def _shuffle(a):
+    n = len(a)
+    if n == 2:
+        return
+    h = n // 2
+    q = h // 2
+    tmp = a[q:h].copy()
+    a[q:h] = a[h:h + q]
+    a[h:h + q] = tmp
+    _shuffle(a[:h])
+    _shuffle(a[h:])
+
+
+def encode_bank(data):
+    """decode_bank 의 역: 2MB 타일 데이터 -> ROM 4개에 들어갈 조각 4개."""
+    words = np.frombuffer(data, "<u8").copy()
+    _shuffle(words)
+    parts = np.frombuffer(words.tobytes(), "<u2").reshape(-1, 4)
+    return [parts[:, k].tobytes() for k in range(4)]
