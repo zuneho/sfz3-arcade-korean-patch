@@ -6,3 +6,4 @@
 - 기반 패치: arcadepatches.com 의 Alpha 3 Upper (CPS-2), Alpha 3 MAX (CPS-2), Alpha 3 EX. 해당 패치는 이 저장소에 담지 않으며 사용자가 직접 만들어야 합니다. 배포 허락: 받지 않음 (공개 전에 확인 필요).
 - 글꼴: [docs/FONT_CREDITS.md](docs/FONT_CREDITS.md)
 - 권리자가 요청하면 내립니다.
+- 패처의 포스터: CAPCOM 아케이드 전단(RetroArch 섬네일에서 가져옴). 화면 그림: 게임 실행 화면.

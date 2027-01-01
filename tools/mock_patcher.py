@@ -14,7 +14,7 @@ def url(path, scale=3):
     return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
 
 
-title = url(ROOT / "html/poster.png", 1)
+title = "data:image/jpeg;base64," + base64.b64encode((ROOT / "html/poster.jpg").read_bytes()).decode()
 shots = [(url(ROOT / "html/shots/1_story_upper.png", 1), "스토리 · 어퍼"), (url(ROOT / "html/shots/2_win_double_upper.png", 1), "승리 대사 · 더블 어퍼"),
          (url(ROOT / "html/shots/3_plate_double_upper.png", 1), "지명판 · 더블 어퍼")]
 games = [
@@ -58,6 +58,7 @@ img{display:block;width:100%;border:2px solid var(--ink);border-radius:8px;curso
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .facts div{border:1px solid var(--line);border-radius:8px;padding:7px 11px}.facts small{display:block;color:var(--muted);font-size:11px}.facts b{font-size:14px}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}figure{margin:0}figcaption{font-size:12px;color:var(--muted);margin-top:5px}
+.hero .poster{max-height:560px;width:auto;max-width:100%;margin:0 auto;image-rendering:auto}
 #drop{display:block;border:3px dashed var(--blue);background:#eef6f7;border-radius:12px;padding:22px;text-align:center;cursor:pointer}
 #drop.over{background:#fffbd1}#drop b{display:block;font-size:17px}#drop span{font-size:12px;color:var(--muted)}#drop input{position:absolute;opacity:0;width:1px;height:1px}
 #msg{min-height:22px;margin:8px 0 12px;font-size:13px;color:var(--muted)}
@@ -73,7 +74,7 @@ dl{display:grid;grid-template-columns:86px 1fr;gap:1px 8px;margin:0;font-size:12
 .main{background:var(--yellow);color:var(--ink)}.sub{background:#fff;color:var(--ink)}.btn:disabled{opacity:.35;cursor:default}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;vertical-align:top;padding:8px 8px;border-bottom:1px solid var(--line)}th{width:120px;color:var(--muted)}
 footer{padding:14px 30px;font-size:12px;color:var(--muted)}
-#zoom{position:fixed;inset:0;display:none;place-items:center;background:#000e;z-index:9;cursor:zoom-out}#zoom img{width:min(96vw,1152px);border:0}
+#zoom{position:fixed;inset:0;display:none;place-items:center;background:#000e;z-index:9;cursor:zoom-out}#zoom img{max-width:96vw;max-height:94vh;width:auto;border:0}
 @media(max-width:700px){section,header,footer{padding-left:16px;padding-right:16px}.hero,.games,.shots{grid-template-columns:1fr}header svg{opacity:.35}}
 </style></head><body><main>
 <div class="demo">디자인 시안입니다. 패치 데이터가 들어 있지 않아 실제 패치는 하지 않습니다.</div>
@@ -84,7 +85,7 @@ footer{padding:14px 30px;font-size:12px;color:var(--muted)}
 <div class="ko">스트리트 파이터 제로 3 · 올인원</div>
 <span class="ver">한글패치 v0.9</span>
 </header><div class="stripe"></div>
-<section class="hero"><img alt="타이틀 화면" src="__TITLE__"><div><h2>게임 소개</h2>
+<section class="hero"><img class="poster" alt="아케이드 전단" src="__TITLE__"><div><h2>게임 소개</h2>
 <p>1998년에 나온 대전 격투 게임입니다. X·Z·V 세 가지 ISM 중 하나를 골라 싸웁니다. 원판과 어퍼·더블 어퍼·EX 네 가지를 이 페이지 하나에서 한글화합니다.</p>
 <div class="facts"><div><small>개발·발매</small><b>CAPCOM</b></div><div><small>연도</small><b>1998</b></div><div><small>기판</small><b>CPS-2</b></div><div><small>장르</small><b>대전 격투</b></div></div></div></section>
 <section><h2>한글 화면</h2><div class="shots">__FIGS__</div></section>
