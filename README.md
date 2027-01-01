@@ -13,7 +13,7 @@ Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2) 비공식 한국어 �
 
 ## 해시표
 <!-- HASH_TABLE_START -->
-v0.9 (2027-01-01) · Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2)
+v1.0 (2027-01-01) · Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2)
 
 | 파일 | 원본 CRC32 | 결과 CRC32 |
 | --- | --- | --- |
@@ -93,11 +93,11 @@ v0.9 (2027-01-01) · Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2)
 
 | 첨부 | 크기 | SHA-256 |
 | --- | --- | --- |
-| `Street_Fighter_Zero_3_KR_v0.9.html` | 6,380,823 | `961d9ae489aae2cdf414e020573e232458168e3fc1b6dbdd603176f63a0965c2` |
-| `sfz3j_KR_v0.9_IPS.zip` | 553,803 | `ca2e733f349f4cbd637b3537b124eb555fcc881c7020c4a6eee2ed5bbdcf2e00` |
-| `sfz3up_KR_v0.9_IPS.zip` | 647,542 | `9c8b9b233dc97f7c77bc42d078838a2421da5ccc00778cb6ae5730446a71c8d1` |
-| `sfz3dup_KR_v0.9_IPS.zip` | 508,007 | `3158818175ce07aabbdd8ad0114f43c2d972e95bec7bccad2e59df9d65c47f00` |
-| `sfz3exj_KR_v0.9_IPS.zip` | 508,006 | `7f7bec9ce39c2b122ee792261725c29429eb7c6b2a2b01da735d4e61c7c5ac40` |
+| `Street_Fighter_Zero_3_KR_v1.0.html` | 6,380,248 | `6ad2875e0a74527e8a3df32a86dfaaa96482e9d9e931becd81560dff9a39a962` |
+| `sfz3j_KR_v1.0_IPS.zip` | 553,803 | `ed2cc0a426cccc443624b9627ff0aa798ca41554d5c2097ca96cca2a4c8af0f9` |
+| `sfz3up_KR_v1.0_IPS.zip` | 647,542 | `4207e7373042ede2aa91b0391527a4ae618fbceea0baa45bb55ac4410594f8d5` |
+| `sfz3dup_KR_v1.0_IPS.zip` | 508,007 | `f1c4e44296b20af782245d73cb58b04777bde2a75471b73949e8eda3e2e5f2e9` |
+| `sfz3exj_KR_v1.0_IPS.zip` | 508,007 | `6c63729599056b5f65fbc1164ec1847340fec132eb4511b13e7651e1977e3a30` |
 <!-- HASH_TABLE_END -->
 
 크레딧과 권리는 [RIGHTS.md](RIGHTS.md), 빌드 방법은 [docs/BUILD.md](docs/BUILD.md).

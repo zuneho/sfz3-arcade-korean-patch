@@ -1,5 +1,5 @@
 {
- "version": "v0.9",
+ "version": "v1.0",
  "date": "2027-01-01",
  "game": "Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2)",
  "source": {
@@ -1033,25 +1033,25 @@
   }
  },
  "assets": {
-  "Street_Fighter_Zero_3_KR_v0.9.html": {
-   "size": 6380823,
-   "sha256": "961d9ae489aae2cdf414e020573e232458168e3fc1b6dbdd603176f63a0965c2"
+  "Street_Fighter_Zero_3_KR_v1.0.html": {
+   "size": 6380248,
+   "sha256": "6ad2875e0a74527e8a3df32a86dfaaa96482e9d9e931becd81560dff9a39a962"
   },
-  "sfz3j_KR_v0.9_IPS.zip": {
+  "sfz3j_KR_v1.0_IPS.zip": {
    "size": 553803,
-   "sha256": "ca2e733f349f4cbd637b3537b124eb555fcc881c7020c4a6eee2ed5bbdcf2e00"
+   "sha256": "ed2cc0a426cccc443624b9627ff0aa798ca41554d5c2097ca96cca2a4c8af0f9"
   },
-  "sfz3up_KR_v0.9_IPS.zip": {
+  "sfz3up_KR_v1.0_IPS.zip": {
    "size": 647542,
-   "sha256": "9c8b9b233dc97f7c77bc42d078838a2421da5ccc00778cb6ae5730446a71c8d1"
+   "sha256": "4207e7373042ede2aa91b0391527a4ae618fbceea0baa45bb55ac4410594f8d5"
   },
-  "sfz3dup_KR_v0.9_IPS.zip": {
+  "sfz3dup_KR_v1.0_IPS.zip": {
    "size": 508007,
-   "sha256": "3158818175ce07aabbdd8ad0114f43c2d972e95bec7bccad2e59df9d65c47f00"
+   "sha256": "f1c4e44296b20af782245d73cb58b04777bde2a75471b73949e8eda3e2e5f2e9"
   },
-  "sfz3exj_KR_v0.9_IPS.zip": {
-   "size": 508006,
-   "sha256": "7f7bec9ce39c2b122ee792261725c29429eb7c6b2a2b01da735d4e61c7c5ac40"
+  "sfz3exj_KR_v1.0_IPS.zip": {
+   "size": 508007,
+   "sha256": "6c63729599056b5f65fbc1164ec1847340fec132eb4511b13e7651e1977e3a30"
   }
  },
  "verification": {
