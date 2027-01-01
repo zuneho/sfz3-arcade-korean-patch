@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.dont_write_bytecode = True
 import patchlib as P  # noqa: E402
+import sfa3lib as L  # noqa: E402
 
 # =============================================================================
 # [게임별 1] 설정. 새 게임마다 전부 채운다.
@@ -51,13 +52,10 @@ THEME = {"bg": "#111114", "panel": "#19181b", "line": "#3d3639", "text": "#f2eee
 # [게임별 2] 글자 → 게임 코드
 # =============================================================================
 def encode(text: str) -> bytes:
-    """기본: meta/charmap.json({"가": "8140", ...}, 16진수)이 있으면 그 표, 없으면 ASCII."""
-    table_path = ROOT / "meta" / "charmap.json"
-    if not table_path.exists():
-        return text.encode("ascii")
-    table = json.loads(table_path.read_text(encoding="utf-8-sig"))
+    """meta/charmap.json({글자: 글리프 번호})으로 게임의 12비트 대사 형식을 만든다."""
+    charmap = json.loads((ROOT / "meta" / "charmap.json").read_text(encoding="utf-8-sig"))
     try:
-        return b"".join(bytes.fromhex(table[ch]) for ch in text)
+        return L.encode_text(text, charmap)
     except KeyError as e:
         raise P.PatchError(f"charmap 에 없는 글자: {e.args[0]!r} ({text!r})") from None
 

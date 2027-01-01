@@ -18,7 +18,9 @@ TABLE, COUNT = 0x3C8540, 2113
 SYMBOLS = dict(zip(
     [114, 119, 121, 122, 125, 127, 224, 229, 230, 231, 233, 234, 235, 237, 238, 241, 242, 244, 245, 246, 247, 248, 249,
      250, 252, 253, 254, 255, 256, 257, 259, 260, 261, 262, 264, 265, 266, 268, 269, 271, 272],
-    "、：？！―□％012456" "89…ACDEFGHIKLMNOPRSTUWXY「」()"))
+    "、：？！―□％０１２４５６" "８９…ＡＣＤＥＦＧＨＩＫＬＭＮＯＰＲＳＴＵＷＸＹ「」（）"))
+# 반각 글자(폭 7): 글리프 번호 0~29. 코드가 음수이고 -1 은 공백이다.
+HALF = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!?.,"
 
 
 def hangul_table(cache):
@@ -47,31 +49,19 @@ def norm(m):
     return out.reshape(-1)
 
 
-def width(codes):
-    return sum(7 if c < 0 else 15 for c in codes)
-
-
-def encode_line(indent, codes):
-    out = bytearray([indent & 0xFF])
-    words = [c & 0xFFF for c in codes]
-    for i in range(0, len(words), 2):
-        h1 = words[i + 1] if i + 1 < len(words) else 0
-        out += ((words[i] << 12) | h1).to_bytes(3, "big")
-    if len(words) % 2 == 0:
-        out += b"\0\0"
-    return bytes(out)
-
-
 def main():
     rom = Path(sys.argv[1])
     prg = L.load_program(rom)
     gfx = L.decode_bank(rom, L.GFX1, L.FONT_BANK)
     pairs = [(L.be32(prg, TABLE + 8 * n), L.be32(prg, TABLE + 8 * n + 4)) for n in range(COUNT)]
     strings = {a: L.decode_string(prg, b) for a, b in pairs}
-    used = sorted({c + 32 for s in strings.values() for _, cs in s for c in cs if c >= 0})
+    used = sorted({c + 32 for s in strings.values() for _, cs in s for c in cs if c != -1})
     chars, table = hangul_table(None)
     glyph = {}
     for i in used:
+        if i < len(HALF):
+            glyph[i] = HALF[i]
+            continue
         if i in SYMBOLS:
             glyph[i] = SYMBOLS[i]
             continue
@@ -87,8 +77,8 @@ def main():
     rows, slots, odd = [], [], []
     for adr, new in pairs:
         lines = strings[adr]
-        text = "\n".join("".join(" " if c < 0 else glyph[c + 32] for c in cs) for _, cs in lines)
-        enc = b"".join(encode_line(120 - width(cs) // 2, cs) for _, cs in lines) + (b"\x70" if len(lines) == 1 else b"")
+        text = "\n".join("".join(" " if c == -1 else glyph[c + 32] for c in cs) for _, cs in lines)
+        enc = L.encode_text(text, charmap)
         if prg[new:new + len(enc)] != enc:
             odd.append(hex(adr))
         rows.append({"id": f"{adr:06x}", "tgt": text})
