@@ -93,7 +93,7 @@ v1.0 (2027-01-01) · Street Fighter Zero 3 / Upper / Double Upper / EX (CPS-2)
 
 | 첨부 | 크기 | SHA-256 |
 | --- | --- | --- |
-| `Street_Fighter_Zero_3_KR_v1.0.html` | 6,380,248 | `6ad2875e0a74527e8a3df32a86dfaaa96482e9d9e931becd81560dff9a39a962` |
+| `Street_Fighter_Zero_3_KR_v1.0.html` | 6,380,245 | `9a2741466d1035e1f620eb376452bd2c3f6bee23169904a50ec2f2c803649d17` |
 | `sfz3j_KR_v1.0_IPS.zip` | 553,803 | `ed2cc0a426cccc443624b9627ff0aa798ca41554d5c2097ca96cca2a4c8af0f9` |
 | `sfz3up_KR_v1.0_IPS.zip` | 647,542 | `4207e7373042ede2aa91b0391527a4ae618fbceea0baa45bb55ac4410594f8d5` |
 | `sfz3dup_KR_v1.0_IPS.zip` | 508,007 | `f1c4e44296b20af782245d73cb58b04777bde2a75471b73949e8eda3e2e5f2e9` |
